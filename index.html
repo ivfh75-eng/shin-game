@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SHIN — Путь Пяти Селений</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== АТМОСФЕРНАЯ ЗАСТАВКА ПРИ ВХОДЕ ==================== -->
+<div id="introSplash" class="intro-splash">
+  <div class="splash-inner">
+    <div class="splash-seal">忍</div>
+    <div class="splash-title">SHIN</div>
+    <div class="splash-line"></div>
+    <div class="splash-sub">ПУТЬ ПЯТИ СЕЛЕНИЙ</div>
+  </div>
+</div>
+
+<!-- ==================== ГЛАВНОЕ МЕНЮ ==================== -->
+<div id="menuScreen" class="screen active">
+  <canvas id="menuBgCanvas"></canvas>
+  <div class="menu-vignette"></div>
+  <div class="menu-frame"></div>
+
+  <div class="menu-content">
+    <div class="menu-left">
+      <div class="menu-crest-row">
+        <span class="seal-kanji">忍</span>
+        <span class="menu-kicker">SHIN • ПЯТЬ ВЕЛИКИХ ЗЕМЕЛЬ</span>
+      </div>
+      <h1 class="menu-title">ПУТЬ ПЯТИ<br>СЕЛЕНИЙ</h1>
+      <div class="menu-accent-line"></div>
+    </div>
+
+    <div class="menu-actions">
+      <button class="jp-btn primary" id="btnMenuPlay">
+        <span class="btn-ornament"></span>
+        <span class="btn-kanji">戦</span>
+        <span>ИГРАТЬ</span>
+      </button>
+      <button class="jp-btn" id="btnMenuHome">
+        <span class="btn-ornament"></span>
+        <span class="btn-kanji">家</span>
+        <span>ДОМ</span>
+      </button>
+      <button class="jp-btn" id="btnMenuSettings">
+        <span class="btn-ornament"></span>
+        <span class="btn-kanji">設</span>
+        <span>НАСТРОЙКИ</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== КАРТА МИРА ==================== -->
+<div id="mapScreen" class="screen">
+  <canvas id="worldMapCanvas"></canvas>
+  <button class="map-back-btn" id="btnMapBack">Назад</button>
+
+  <div id="mapEnterCard" class="map-enter-card">
+    <button class="map-card-close" id="btnMapCardClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="map-card-top">
+      <canvas id="selectedEmblemCanvas" width="112" height="112"></canvas>
+      <div class="map-card-titles">
+        <div class="map-card-type" id="selLocType">Страна Огня</div>
+        <div class="map-card-name" id="selLocName">Скрытый Лист</div>
+        <div class="map-card-meta" id="selLocMeta">Земля 3600 × 3600 м • Деревня 310 м</div>
+      </div>
+    </div>
+    <p class="map-card-desc" id="selLocDesc"></p>
+    <button class="jp-btn primary full" id="btnEnterLocation">ВОЙТИ</button>
+  </div>
+</div>
+
+<!-- ==================== ДОМ (СТУДИЯ ПЕРСОНАЖА) ==================== -->
+<div id="homeScreen" class="screen">
+  <canvas id="homePreviewCanvas"></canvas>
+
+  <div class="home-topbar">
+    <button class="jp-btn small" id="btnHomeBack">Назад</button>
+    <div class="home-tabs">
+      <button class="home-tab active" data-tab="char">Персонаж</button>
+      <button class="home-tab" data-tab="elements">Стихии</button>
+      <button class="home-tab" data-tab="bloodline">Родословная</button>
+    </div>
+    <div class="spins-counter" id="spinsBox">
+      <span class="spins-label">СПИНЫ</span>
+      <span class="spins-val" id="spinsCount">50</span>
+      <button class="spins-add-btn" id="btnAddSpins" title="Добавить спины">+10</button>
+    </div>
+  </div>
+
+  <!-- Вкладка 1: Внешность персонажа -->
+  <div id="tabChar" class="home-panel active">
+    <div class="char-panel-box">
+      <div class="custom-group">
+        <div class="custom-label">Причёска</div>
+        <div class="style-pills" id="hairStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Цвет волос</div>
+        <div class="color-row" id="hairColorPicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Форма глаз</div>
+        <div class="style-pills" id="eyeStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Цвет глаз</div>
+        <div class="color-row" id="eyeColorPicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Рот и выражение</div>
+        <div class="style-pills" id="mouthStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Отметины лица</div>
+        <div class="style-pills" id="markStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Цвет кожи</div>
+        <div class="color-row" id="skinColorPicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Повязка</div>
+        <div class="style-pills" id="headbandStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Костюм</div>
+        <div class="style-pills" id="outfitStylePicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Цвет одежды</div>
+        <div class="color-row" id="outfitColorPicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Аксессуар</div>
+        <div class="style-pills" id="accessoryPicker"></div>
+      </div>
+      <div class="custom-group">
+        <div class="custom-label">Цвет акцентов</div>
+        <div class="color-row" id="accentColorPicker"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Вкладка 2: Стихии -->
+  <div id="tabElements" class="home-panel">
+    <div class="roll-column left">
+      <div class="crest-card" id="elCard0">
+        <div class="crest-head">СТИХИЯ I</div>
+        <div class="crest-medallion" id="elRing0">
+          <div class="crest-kanji" id="elKanji0">—</div>
+        </div>
+        <div class="crest-name" id="elName0">Пусто</div>
+        <div class="crest-sub" id="elSub0">Нет стихии</div>
+      </div>
+      <button class="jp-btn primary slot-spin-btn" id="btnSpinEl0">КРУТИТЬ (-1)</button>
+    </div>
+
+    <div class="roll-column right">
+      <div class="crest-card" id="elCard1">
+        <div class="crest-head">СТИХИЯ II</div>
+        <div class="crest-medallion" id="elRing1">
+          <div class="crest-kanji" id="elKanji1">—</div>
+        </div>
+        <div class="crest-name" id="elName1">Пусто</div>
+        <div class="crest-sub" id="elSub1">Нет стихии</div>
+      </div>
+      <button class="jp-btn primary slot-spin-btn" id="btnSpinEl1">КРУТИТЬ (-1)</button>
+    </div>
+  </div>
+
+  <!-- Вкладка 3: Родословная -->
+  <div id="tabBloodline" class="home-panel">
+    <div class="roll-column left">
+      <div class="crest-card" id="blCard0">
+        <div class="crest-head">РОДОСЛОВНАЯ I</div>
+        <div class="crest-medallion" id="blRing0">
+          <div class="crest-kanji" id="blKanji0">—</div>
+        </div>
+        <div class="crest-name" id="blName0">Пусто</div>
+        <div class="crest-sub" id="blSub0">Нет родословной</div>
+      </div>
+      <button class="jp-btn primary slot-spin-btn" id="btnSpinBl0">КРУТИТЬ (-1)</button>
+    </div>
+
+    <div class="roll-column right">
+      <div class="crest-card" id="blCard1">
+        <div class="crest-head">РОДОСЛОВНАЯ II</div>
+        <div class="crest-medallion" id="blRing1">
+          <div class="crest-kanji" id="blKanji1">—</div>
+        </div>
+        <div class="crest-name" id="blName1">Пусто</div>
+        <div class="crest-sub" id="blSub1">Нет родословной</div>
+      </div>
+      <button class="jp-btn primary slot-spin-btn" id="btnSpinBl1">КРУТИТЬ (-1)</button>
+    </div>
+  </div>
+
+  <!-- Нижняя панель проверки анимаций -->
+  <div class="anim-tester" id="animTesterBar">
+    <button class="anim-chip active" data-anim="idle">Стойка</button>
+    <button class="anim-chip" data-anim="walk">Шаг</button>
+    <button class="anim-chip" data-anim="run">Бег</button>
+    <button class="anim-chip" data-anim="jump">Прыжок</button>
+    <button class="anim-chip" data-anim="flip">Сальто</button>
+    <button class="anim-chip" data-anim="combo">М1</button>
+    <button class="anim-chip" data-anim="special">М2</button>
+    <button class="anim-chip" data-anim="block">Блок</button>
+    <button class="anim-chip" data-anim="charge">Чакра</button>
+  </div>
+</div>
+
+<!-- ==================== 3D ИГРА И ЧИСТЫЙ HUD ==================== -->
+<div id="gameScreen" class="screen">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Маленький аккуратный прицел по центру экрана (Shift-Lock) -->
+  <div id="crosshair" class="crosshair">
+    <span class="ch-dot"></span>
+  </div>
+
+  <!-- Панель редактора раскладки кнопок -->
+  <div id="layoutEditorBar" class="layout-editor-bar">
+    <span class="le-hint">Перетаскивай кнопки, джойстик и панель техник куда удобно</span>
+    <button class="jp-btn small" id="btnResetLayout">Сброс</button>
+    <button class="jp-btn primary small" id="btnSaveLayout">Готово</button>
+  </div>
+
+  <div class="hud-layer" id="hudLayer">
+    <!-- Левый верх: мини-карта и зона -->
+    <div class="hud-top-left">
+      <canvas id="minimapCanvas" width="180" height="180"></canvas>
+      <div class="zone-card">
+        <div class="zone-title" id="hudZoneName">Скрытый Лист</div>
+        <div class="zone-coords" id="hudCoords">X: 1800  Z: 1800</div>
+        <div class="fps-readout" id="hudFps">FPS: 60</div>
+        <div class="mode-badge-hud" id="hudModeStatus"></div>
+      </div>
+    </div>
+
+    <!-- Правый верх: 9 СЛОТОВ ТЕХНИК (стихийные, клановые и независимые способности) -->
+    <div id="skillBarTopRight" class="skill-bar-top-right hud-movable" data-hud-id="skillBarTopRight">
+      <button class="skill-hud-slot" data-slot="0" aria-label="Техника 1"><span class="shs-num">1</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="1" aria-label="Техника 2"><span class="shs-num">2</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="2" aria-label="Техника 3"><span class="shs-num">3</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="3" aria-label="Техника 4"><span class="shs-num">4</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="4" aria-label="Техника 5"><span class="shs-num">5</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="5" aria-label="Техника 6"><span class="shs-num">6</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="6" aria-label="Техника 7"><span class="shs-num">7</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="7" aria-label="Техника 8"><span class="shs-num">8</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+      <button class="skill-hud-slot" data-slot="8" aria-label="Техника 9"><span class="shs-num">9</span><span class="shs-kanji"></span><span class="shs-cd"></span></button>
+    </div>
+
+    <!-- Уведомление об опыте / уровне / техниках -->
+    <div id="hudToast" class="hud-toast"></div>
+
+    <!-- НИЖНИЙ ЦЕНТРАЛЬНЫЙ HUD (неподвижный: Меню, HP, Уровень, Миссии + тонкая полоска Маны над Чакрой) -->
+    <div class="hud-bottom-center">
+      <div class="hud-status-deck">
+        <div class="bar-wing left">
+          <button class="dock-icon-btn" id="btnQuickMenu" title="Меню" aria-label="Меню">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <div class="stat-bar-wrap left">
+            <div class="stat-bar-head">
+              <span class="stat-bar-label">HP</span>
+              <span class="stat-bar-num" id="hudHpText">100</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill hp-fill" id="hudHpFill" style="width:100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="level-dial" title="Уровень">
+          <svg class="dial-svg" viewBox="0 0 100 100">
+            <path d="M 18 76 A 40 40 0 1 1 82 76" fill="none" stroke="rgba(218, 182, 118, 0.22)" stroke-width="7.5" stroke-linecap="round"/>
+            <path id="hudLevelArc" d="M 18 76 A 40 40 0 1 1 82 76" fill="none" stroke="#e8c376" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/>
+            <g stroke="rgba(246, 232, 200, 0.48)" stroke-width="1.6">
+              <line x1="21" y1="73" x2="26" y2="69"/>
+              <line x1="13" y1="50" x2="19" y2="50"/>
+              <line x1="23" y1="25" x2="28" y2="29"/>
+              <line x1="50" y1="12" x2="50" y2="18"/>
+              <line x1="77" y1="25" x2="72" y2="29"/>
+              <line x1="87" y1="50" x2="81" y2="50"/>
+              <line x1="79" y1="73" x2="74" y2="69"/>
+            </g>
+          </svg>
+          <div class="dial-inner">
+            <span class="dial-num" id="hudLevelNum">1</span>
+          </div>
+        </div>
+
+        <div class="bar-wing right">
+          <div class="right-top-dock">
+            <button class="dock-icon-btn" id="btnQuickMissions" title="Миссии" aria-label="Миссии">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M8 9h7M8 12.5h7M8 16h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="mana-mini-wrap" title="Мана режима">
+              <div class="mana-mini-track">
+                <div class="mana-mini-fill" id="hudManaFill" style="width:100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-bar-wrap right">
+            <div class="stat-bar-head">
+              <span class="stat-bar-num" id="hudChakraText">100</span>
+              <span class="stat-bar-label">CP</span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill chakra-fill" id="hudChakraFill" style="width:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== НАСТРАИВАЕМЫЕ КНОПКИ УПРАВЛЕНИЯ ==================== -->
+    <div id="joyZone" class="hud-movable" data-hud-id="joyZone">
+      <div class="joy-base" id="joyBase">
+        <div class="joy-ring"></div>
+        <div class="joy-knob" id="joyKnob"></div>
+      </div>
+    </div>
+
+    <button class="ctrl-btn ctrl-chakra-corner hud-movable" id="btnChakraCharge" data-hud-id="btnChakraCharge" aria-label="Заряд чакры">
+      <svg viewBox="0 0 24 24" width="21" height="21">
+        <path d="M12 2.8C9.2 6.8 6.5 9.8 6.5 14a5.5 5.5 0 0 0 11 0c0-4.2-2.7-7.2-5.5-11.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 10.2c-1.3 1.7-2.2 2.9-2.2 4.3a2.2 2.2 0 0 0 4.4 0c0-1.4-.9-2.6-2.2-4.3z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-mode-aura hud-movable" id="btnMode" data-hud-id="btnMode" aria-label="Режим / Мод">
+      <svg class="mode-hold-svg" viewBox="0 0 48 48">
+        <circle id="modeHoldArc" cx="24" cy="24" r="21" fill="none" stroke="#ffea9c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132" transform="rotate(-90 24 24)"/>
+      </svg>
+      <svg viewBox="0 0 24 24" width="21" height="21">
+        <path d="M12 3c2.4 3.2 5.2 5.4 5.2 9.2A5.2 5.2 0 1 1 6.8 12.2C6.8 9.2 8.7 6.8 10 5c.1 1.6.9 2.6 2 3.1C11.4 6.2 11.4 4.5 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <circle cx="12" cy="13.5" r="2.2" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-special hud-movable" id="btnSpecial" data-hud-id="btnSpecial" aria-label="Спец-удар М2">
+      <svg viewBox="0 0 24 24" width="21" height="21">
+        <path d="M6 18L17 6m0 0h-6.5M17 6v6.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 12l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-lock hud-movable" id="btnLockCam" data-hud-id="btnLockCam" aria-label="Прицел / Shift-Lock">
+      <svg viewBox="0 0 24 24" width="18" height="18">
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-mode hud-movable" id="btnRunToggle" data-hud-id="btnRunToggle" aria-label="Бег / Шаг">
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <circle cx="14.5" cy="4.5" r="2" fill="currentColor"/>
+        <path d="M7 17l3-4 2.5 1.5L15 11l3 1M10 13l-2-3.5L11.5 8l2 2.5M12.5 14.5L14 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-block hud-movable" id="btnBlock" data-hud-id="btnBlock" aria-label="Блок">
+      <svg viewBox="0 0 24 24" width="23" height="23">
+        <path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 7v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-dash hud-movable" id="btnDash" data-hud-id="btnDash" aria-label="Рывок">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M4 9h10a3 3 0 1 0-3-3M3 13h15a2.5 2.5 0 1 1-2.5 2.5M5 17h7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-attack hud-movable" id="btnAttack" data-hud-id="btnAttack" aria-label="Удар М1">
+      <svg viewBox="0 0 24 24" width="30" height="30">
+        <path d="M4 19l6-6m0 0l7-9 3 3-9 7m-1-1l3 3M8 11l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn ctrl-jump hud-movable" id="btnJump" data-hud-id="btnJump" aria-label="Прыжок">
+      <svg viewBox="0 0 24 24" width="26" height="26">
+        <path d="M12 19V5m0 0l-5.5 5.5M12 5l5.5 5.5M6 20h12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== ИГРОВОЕ МЕНЮ «СВИТОК ШИНОБИ» ==================== -->
+<div class="modal-backdrop" id="gameMenuModal">
+  <div class="gm-card">
+    <div class="gm-header">
+      <div class="gm-header-left">
+        <span class="gm-seal">忍</span>
+        <div>
+          <div class="gm-title">СВИТОК ШИНОБИ</div>
+          <div class="gm-sub" id="gmHeaderMeta">Ур. 1 / 200 • 0 Рё • Поинты: 0</div>
+        </div>
+      </div>
+      <button class="close-btn" id="btnCloseGameMenu">Закрыть</button>
+    </div>
+
+    <div class="gm-tabs" id="gmTabsBar">
+      <button class="gm-tab active" data-gmtab="stats"><span class="gm-tab-k">力</span>Статистика</button>
+      <button class="gm-tab" data-gmtab="weapons"><span class="gm-tab-k">剣</span>Оружие</button>
+      <button class="gm-tab" data-gmtab="elements"><span class="gm-tab-k">火</span>Стихии</button>
+      <button class="gm-tab" data-gmtab="bloodline"><span class="gm-tab-k">血</span>Родословная</button>
+      <button class="gm-tab" data-gmtab="abilities"><span class="gm-tab-k">術</span>Способности</button>
+      <button class="gm-tab" data-gmtab="home"><span class="gm-tab-k">家</span>Дом</button>
+    </div>
+
+    <div class="gm-body">
+      <div class="gm-pane active" id="gmPane-stats"></div>
+      <div class="gm-pane" id="gmPane-weapons"></div>
+      <div class="gm-pane" id="gmPane-elements"></div>
+      <div class="gm-pane" id="gmPane-bloodline"></div>
+      <div class="gm-pane" id="gmPane-abilities"></div>
+      <div class="gm-pane" id="gmPane-home">
+        <div class="gm-home-grid">
+          <button class="jp-btn primary" id="btnGmToMainMenu">ГЛАВНОЕ МЕНЮ (ДОМ)</button>
+          <button class="jp-btn" id="btnGmToWorldMap">КАРТА ПЯТИ ЗЕМЕЛЬ</button>
+          <button class="jp-btn" id="btnGmToSettings">НАСТРОЙКИ ИГРЫ</button>
+          <button class="jp-btn" id="btnGmFullscreen">ПОЛНЫЙ ЭКРАН</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ВЫБОР СЛОТА 1–9 ДЛЯ ТЕХНИКИ ==================== -->
+<div class="modal-backdrop" id="slotPickerModal" style="z-index:62;">
+  <div class="slot-picker-card">
+    <div class="modal-header" style="margin-bottom:8px;padding-bottom:8px;">
+      <div>
+        <div class="modal-title" id="slotPickerTitle" style="font-size:15px;">ВЫБЕРИ СЛОТ (1–9)</div>
+        <div class="sp-sub" id="slotPickerSub">Нажми на слот, чтобы поставить или снять технику</div>
+      </div>
+      <button class="close-btn" id="btnCloseSlotPicker">Отмена</button>
+    </div>
+    <div class="slot-picker-grid" id="slotPickerGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== НАСТРОЙКИ ==================== -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">НАСТРОЙКИ</div>
+      <button class="close-btn" id="btnCloseSettings">Закрыть</button>
+    </div>
+    <div class="setting-row">
+      <span>Расположение кнопок (HUD)</span>
+      <button class="jp-btn small" id="btnOpenLayoutEditor">Настроить</button>
+    </div>
+    <div class="setting-row">
+      <span>Чувствительность камеры</span>
+      <input type="range" id="setSens" min="0.4" max="2.2" step="0.1" value="1.0">
+    </div>
+    <div class="setting-row">
+      <span>Инверсия камеры вверх/вниз</span>
+      <div class="toggle-switch" id="setInvertY"></div>
+    </div>
+    <div class="setting-row">
+      <span>Звуки игры</span>
+      <div class="toggle-switch on" id="setSoundEnabled"></div>
+    </div>
+    <div class="setting-row">
+      <span>Громкость звуков</span>
+      <input type="range" id="setSoundVolume" min="0" max="1" step="0.05" value="0.75">
+    </div>
+    <div class="setting-row">
+      <span>Музыка мира шиноби</span>
+      <div class="toggle-switch on" id="setMusicEnabled"></div>
+    </div>
+    <div class="setting-row">
+      <span>Громкость музыки</span>
+      <input type="range" id="setMusicVolume" min="0" max="1" step="0.05" value="0.42">
+    </div>
+    <div class="setting-row">
+      <span>Качество графики</span>
+      <select id="setQuality">
+        <option value="low">Низкое (60+ FPS)</option>
+        <option value="medium" selected>Среднее (60 FPS A26)</option>
+        <option value="high">Высокое (тени)</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span>Показывать FPS</span>
+      <div class="toggle-switch on" id="setShowFps"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Загрузка -->
+<div id="loadingOverlay">
+  <div class="spinner"></div>
+  <div id="loadingText">Загрузка земли...</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio.js"></script>
+<script src="character.js"></script>
+<script src="world.js"></script>
+<script src="skills.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
